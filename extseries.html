@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetra Blazer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .header-wrapper {
+            background-color: black;
+        }
+
+        @keyframes fadeInHeader {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .header-wrapper img {
+            text-align: center;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInHeader 1s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-bar-wrapper {
+            background-color: black;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .nav-box {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-link {
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .nav-link:nth-child(1) { animation-delay: 0s; }
+        .nav-link:nth-child(2) { animation-delay: 0.3s; }
+        .nav-link:nth-child(3) { animation-delay: 0.6s; }
+        .nav-link:nth-child(4) { animation-delay: 0.9s; }
+
+        .nav-link a {
+            text-decoration: none;
+            color: white;
+            display: inline-block;
+            transition: transform .5s;
+            font-size: 15px;
+            padding: 20px;
+        }
+
+        .nav-link a:hover {
+            transform: scale(1.1);
+        }
+
+        .bike-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .bike-content {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .bike-gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-image img {
+            width: 600px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .main-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .bike-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .bike-thumbnails img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s, transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .bike-thumbnails img:hover,
+        .bike-thumbnails img.active {
+            opacity: 1;
+            transform: scale(1.05);
+            border: 2px solid #000;
+        }
+
+        .bike-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 350px;
+        }
+
+        .bike-title {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .deliver-time {
+            color: grey;
+            font-size: 14px;
+            margin: 5px 0 15px 0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .bike-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0 35px 0;
+            color: black;
+            font-size: 16px;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #333;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 50px;
+            height: 40px;
+            color: black;
+            background-color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: grey;
+        }
+
+        .quantity-input {
+            width: 40px;
+            background-color: white;
+            color: black;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .cart-button {
+            width: 100%;
+            border-radius: 5px;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin: 20px 0;
+            background-color: black;
+            transition: .5s ease;
+        }
+
+        .cart-button:hover {
+            background: grey;
+            cursor: pointer;
+        }
+
+        .description-section {
+            font-size: 14px;
+            color: grey;
+        }
+
+        .description-section li {
+            padding: 10px;
+            margin: 0 20px;
+        }
+
+        .featured-bikes-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }   
+
+        .featured-bikes {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .featured-bikes a {
+            text-decoration: none;
+        }
+
+        .featured-bike-image-container {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .featured-bike-image-container img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .featured-bike-image-container img:hover {
+            transform: scale(1.03);
+        }
+
+        .featured-bike-description {
+            font-size: 18px;
+            color: black;
+            margin-top: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-wrapper">
+        <div class="nav-bar-wrapper">
+            <div class="nav-box">
+                <div class="nav-link">
+                    <a href="index.html">Home</a>
+                </div>
+                <div class="nav-link">
+                    <a href="index.html#bike-scroll-section">Bikes</a>
+                </div>
+                <div class="nav-link">
+                    <a href="contact.html">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bike-content-wrapper">
+        <div class="bike-content">
+            <div class="bike-gallery">
+                <div class="main-image">
+                    <img id="current" src="images/arctic-leopard-bike-thumbnail.png" alt="Arctic Leopard EXT Series">
+                </div>
+                <div class="bike-thumbnails">
+                    <img src="images/arctic-leopard-bike-thumbnail.png" onclick="changeImage(this)" class="active">
+                    <img src="images/surronlbx-front-view.png" onclick="changeImage(this)">
+                    <img src="images/surronlbx-top-view.png" onclick="changeImage(this)">
+                    <img src="images/surronlbx-throttle.png" onclick="changeImage(this)">
+                    <img src="images/display.png" onclick="changeImage(this)">
+                </div>
+            </div>
+
+            <div class="bike-info">
+                <div class="bike-title">EXT Series</div>
+                <div class="deliver-time">Delivery Time: 1-2 weeks</div>
+                <div class="price">$6,599.99</div>
+
+                <div class="bike-quantity">
+                    <span>Quantity:</span>
+                    <div class="quantity-box">
+                        <button class="quantity-btn" id="minus">−</button>
+                        <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="20">
+                        <button class="quantity-btn" id="plus">+</button>
+                    </div>
+                </div>
+
+                <div class="cart-button">Add to cart</div>
+
+                <ul class="description-section">
+                    <li>Top Speed of 60mph</li>
+                    <li>Up to 150 miles @ 25mph</li>
+                    <li>Battery: 72v</li>
+                    <li>Power: 20,000w</li>
+                    <li>Powerful Headlight</li>
+                    <li>Modes: Eco and Sport</li>
+                    <li>Powerful Brakes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-bikes-container">
+        <div class="featured-bikes">
+            <a href="xepros.html">
+                <div class="featured-bike-image-container">
+                    <img src="images/surronlbx-side-view.png" alt="Arctic Leopard XE Pro S">
+                </div>
+                <div class="featured-bike-description">
+                    XE Pro S →
+                </div>
+            </a>
+        </div>
+
+        <div class="featured-bikes">
+            <a href="ex800.html">
+                <div class="featured-bike-image-container">
+                    <img src="images/other-arctic-leopard.png" alt="Arctic Leopard EX 800">
+                </div>
+                <div class="featured-bike-description">
+                    EX 800 →
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function changeImage(thumbnail) {
+            const main = document.getElementById('current');
+            main.src = thumbnail.src;
+            document.querySelectorAll('.bike-thumbnails img').forEach(img => img.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        const quantityInput = document.getElementById('quantity');
+        const plusBtn = document.getElementById('plus');
+        const minusBtn = document.getElementById('minus');
+
+        plusBtn.addEventListener('click', () => {
+            let current = parseInt(quantityInput.value);
+            if (current < parseInt(quantityInput.max)) quantityInput.value = current + 1;
+        });
+
+        minusBtn.addEventListener('click', () => {
+            let current = parseInt(quantityInput.value);
+            if (current > parseInt(quantityInput.min)) quantityInput.value = current - 1;
+        });
+    </script>
+</body>
+</html>
